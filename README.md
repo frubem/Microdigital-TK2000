@@ -1,4 +1,7 @@
+
 # Microdigital - TK2000
+
+**Português** | [English](README.en.md)
 
 <p align="center">
     <img  height="200" src="https://github.com/user-attachments/assets/b7c42dfb-7c5d-46b4-8caf-4119a7e99b1b">
@@ -14,9 +17,11 @@ Entre os produtos está o TK2000, lançado oficialmente em 1984 após ser aprese
     <img height="200" src="https://github.com/user-attachments/assets/0bce09c0-2e63-4d3a-b3ec-127e16f080e1">
 </p>
 
-A reprodução do projeto foi realizada sem acesso físico à placa original, com base em fotos encontradas na internet. Para isso, utilizou-se os software Sprint Layout e o KiCad para desenhar o esquema e a placa de circuito impresso. A réplica ainda não foi produzida, e seu funcionamento não foi validado. Agradecemos às pessoas que disponibilizaram as fotos e o esquema original, permitindo que esse trabalho fosse possível.
+A reprodução do projeto foi realizada sem acesso físico à placa original, com base em fotos encontradas na internet. Para isso, utilizou-se os software Sprint Layout e o KiCad para desenhar o esquema e a placa de circuito impresso. Agradecemos às pessoas que disponibilizaram as fotos e o esquema original, permitindo que esse trabalho fosse possível.
 
- ### Datalhes da placa
+A Revisão 1 da placa foi montada e testada por **hkzlab**, que escreveu o build notes detalhando o processo de montagem, <a href="https://github.com/hkzlab/TK2000_Build_Notes">suas observações</a> foram incluídas na Revisão 3. Agradeço a **hkzlab** por compartilhar sua experiência, que foi fundamental para validar a reprodução da placa. 
+
+ ### Detalhes da placa
 A placa é dupla face e o tamanho final ficou com 237x170 mm.
 
 <p align="center">
@@ -31,15 +36,15 @@ Embora eu não tenha tido acesso direto à placa original, me esforcei para que 
     <img height="200" src="https://github.com/user-attachments/assets/daf8d63f-add9-4cba-a503-e511ff91c387">
 </p>
 
-A parte de RF foi removida e no lugar colocada uma saída de áudio. Além disso, o jumper que conecta o pino 28 da ROM U39 ao pino 7 do 74LS244 foi integrado diretamente ao roteamento da placa, permetindo o uso de uma ROM 27C128.
+A parte de RF foi removida e no lugar colocada uma saída de áudio. Além disso, o jumper que conecta o pino 28 da ROM U39 ao pino 7 do 74LS244 foi integrado diretamente ao roteamento da placa, permitindo o uso de uma ROM 27C128.
 
 ### Para confecção
 
-Na seção de releases desta página, você encontrará todos os arquivos necessários para a fabricação da placa: o gerber em formato zip, o esquema em PDF e a lista interativa de materiais em HTML. Basta enviar o arquivo zip para a sua fabricante de PCB de preferência.
+Na seção de releases desta página, você encontrará todos os arquivos necessários para a fabricação da placa: o gerber em formato zip, o esquema em PDF e a lista interativa de materiais em HTML. Basta enviar o arquivo zip para a sua fabricante de PCB de preferência. Veja também a pasta [Fabricação](Fabrica%C3%A7%C3%A3o/README.md).
 
 ### Chip customizado
 
-A montagem requer a gravação de um chip PLD GAL16V8, o conteúdo está na pasta PAL. Mais detalhes em: 
+A montagem requer a gravação de um chip PLD GAL16V8 no lugar da PAL14L4 original (U41). O arquivo `TK2000_PAL_GAL16V8.jed` e a equação `TK2000_PAL.pld` estão no `TK2000_PAL.zip`, na pasta [PAL](PAL). Mais detalhes em: 
 
 https://www.facebook.com/groups/cidadedosclassicos/posts/5769043533153302/?paipv=0&eav=AfbpHolPJ6P4nDAmXXkvS--qkC2yUR-xJ5SVl_j7wmNv-nLbxHa_C_v81FATnQMoCv0&_rdr
 
@@ -79,4 +84,32 @@ https://datassette.org/manuais/hardware-tk-2000-microdigital-eletronica-manuais/
 
 #### Caso queira contribuir para que outras reproduções como esta sejam feitas, considere fazer uma doação.
 
-Chave pix: clemarjr@gmail.com
+## Alterações
+
+### Revisão 3
+
+ - Atualização nos valores de componentes errados e ausentes. 
+ - Alteração dos diodos de acionamento do *remote* para diodos zener de 12V.
+ - Correção do *feedback* do 741 da entrada de cassete - Resistor R2 (erro herdado do esquema original).
+ - Incluído capacitor C110 para corrigir artefatos coloridos em imagens preto e branco.
+ - Alteração do circuito de saída de vídeo para ficar mais próximo do *Apple II+*
+
+### Revisão 2
+
+Alteração do sentido dos diodos do circuito de *remote* inclusão do *footprint* na PCB. Denominados D69 e D71.
+
+### Revisão 1
+
+Primeira versão.
+ Placa original com as seguintes modificações:
+
+ - Inclusão dos resistores de 3k3 ohms que estavam ligados por baixo da placa. Receberam a denominação R169 e R171 	
+ - Roteamento do *jumper* que permite usar apenas uma ROM. 	
+ - Remoção do circuito de RF e inclusão de uma saída de áudio no lugar.
+
+Se quiser dar uma ajuda a projetos desse tipo considere me pagar um café.
+
+https://buymeacoffee.com/clemarfolly
+https://livepix.gg/clemarfolly
+
+Todo apoio será revertido à produção das recriações, compra de componentes e ferramentas.
